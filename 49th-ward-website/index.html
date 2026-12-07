@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="An interactive map of 311 rodent requests and public wire litter baskets in Chicago's 49th Ward (Rogers Park)." />
+        <meta name="author" content="Theresa Markham" />
+        <title>Rats and Wire Baskets in the 49th Ward</title>
+        <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
+        <!-- Grayscale theme CSS (includes Bootstrap), then project changes -->
+        <link href="css/styles.css" rel="stylesheet" />
+        <link href="css/custom.css" rel="stylesheet" />
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+            <div class="container px-4 px-lg-5">
+                <a class="navbar-brand" href="#page-top">Rats &amp; Wire Baskets</a>
+                <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#map">Map</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#findings">Findings</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#data">Data</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Masthead-->
+        <header class="masthead">
+            <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
+                <div class="d-flex justify-content-center">
+                    <div class="text-center">
+                        <h1 class="mx-auto my-0 text-uppercase">Rats &amp; Wire Baskets</h1>
+                        <h2 class="text-white-50 mx-auto mt-3 mb-5">Mapping 311 rodent requests against the public litter baskets of Chicago&rsquo;s 49th Ward, Rogers Park</h2>
+                        <a class="btn btn-primary" href="#map">Explore the map</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- About-->
+        <section class="about-section text-center" id="about">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5 justify-content-center">
+                    <div class="col-lg-8">
+                        <h2 class="text-white mb-4">Are the wire baskets where there are rat complaints?</h2>
+                        <p class="text-white-50">
+                            Overflowing or missing litter baskets on corners and commercial streets are a likely food source for rats.
+                            The City of Chicago publishes 311 service requests, but not the location data of its public wire baskets, or when they are emptied.
+                            To create this map, the baskets had to be catalogued by hand: 49th Ward volunteers surveyed every precinct, and the results were
+                            geocoded and mapped alongside eight years of 311 rodent baiting requests.
+                        </p>
+                    </div>
+                </div>
+                <div class="row gx-4 gx-lg-5 justify-content-center mt-5">
+                    <div class="col-md-4 stat mb-4">
+                        <span class="stat-number">67</span>
+                        <p class="text-white-50">public wire baskets mapped by ward volunteers, covering every precinct</p>
+                    </div>
+                    <div class="col-md-4 stat mb-4">
+                        <span class="stat-number">2019&ndash;2026</span>
+                        <p class="text-white-50">years of 311 rodent baiting requests, one year at a time on the slider</p>
+                    </div>
+                    <div class="col-md-4 stat mb-4">
+                        <span class="stat-number">0</span>
+                        <p class="text-white-50">public City datasets of basket locations, and no designated pickup route</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map-->
+        <section class="map-section" id="map">
+            <div class="container-fluid px-3 px-lg-5">
+                <div class="text-center mb-4">
+                    <h2 class="mb-3">The Map</h2>
+                    <p class="text-black-50 mb-0">
+                        Drag the slider to step through the years. Each rat is one 311 request. Click a basket to see its location.
+                    </p>
+                </div>
+                <iframe class="map-frame" src="https://tkmarkham14.github.io/GES487_final/" title="Interactive map of 311 rodent requests and wire baskets in the 49th Ward"></iframe>
+                <div class="text-center mt-4">
+                    <a class="btn btn-primary" href="https://tkmarkham14.github.io/GES487_final/" target="_blank" rel="noopener">Open the map full screen</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process-->
+        <section class="projects-section bg-light" id="process">
+            <div class="container px-4 px-lg-5">
+                <!-- Featured Project Row-->
+                <div class="row gx-0 mb-4 mb-lg-5 align-items-center">
+                    <div class="col-xl-8 col-lg-7"><img class="img-fluid mb-3 mb-lg-0" src="assets/img/first-draft.jpg" alt="Early draft map: thousands of blue default pins cover the 49th Ward and hide the basket icons" /></div>
+                    <div class="col-xl-4 col-lg-5">
+                        <div class="featured-text text-center text-lg-left">
+                            <h4>First draft</h4>
+                            <p class="text-black-50 mb-0">
+                                The first version drew every rodent request from every year with Leaflet&rsquo;s default pin.
+                                Thousands of overlapping pins buried the ward, the baskets were hidden underneath,
+                                and there was no way to see change over time.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project One Row-->
+                <div class="row gx-0 mb-5 mb-lg-0 justify-content-center">
+                    <div class="col-lg-6"><img class="img-fluid" src="assets/img/map-2025.jpg" alt="Final map with the year slider set to 2025, 928 requests" /></div>
+                    <div class="col-lg-6">
+                        <div class="bg-black text-center h-100 project">
+                            <div class="d-flex h-100">
+                                <div class="project-text w-100 my-auto text-center text-lg-left">
+                                    <h4 class="text-white">One year at a time</h4>
+                                    <p class="mb-0 text-white-50">
+                                        A year slider shows one year of requests, with the count in the label (928 in 2025).
+                                        Tiny rat icons read as a density field instead of a wall of pins, and the dark basket
+                                        icons sit on top so they read first.
+                                    </p>
+                                    <hr class="d-none d-lg-block mb-0 ms-0" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Project Two Row-->
+                <div class="row gx-0 justify-content-center">
+                    <div class="col-lg-6"><img class="img-fluid" src="assets/img/map-2026.jpg" alt="Final map with the year slider set to 2026, 780 requests" /></div>
+                    <div class="col-lg-6 order-lg-first">
+                        <div class="bg-black text-center h-100 project">
+                            <div class="d-flex h-100">
+                                <div class="project-text w-100 my-auto text-center text-lg-right">
+                                    <h4 class="text-white">Comparing years</h4>
+                                    <p class="mb-0 text-white-50">
+                                        Moving the slider to 2026 shows 780 requests. That year only runs through the
+                                        October 19, 2026 data download, so it is a partial year, but the same blocks keep
+                                        showing up year after year.
+                                    </p>
+                                    <hr class="d-none d-lg-block mb-0 me-0" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Findings-->
+        <section class="findings-section" id="findings">
+            <div class="container px-4 px-lg-5">
+                <div class="text-center mb-5">
+                    <h2 class="text-white mb-3">Where the ward needs wire baskets</h2>
+                    <p class="text-white-50 mb-0">The baskets follow the main commercial streets. These are the places where the rat requests and the gaps stand out.</p>
+                </div>
+                <div class="row gx-4 gx-lg-5">
+                    <div class="col-md-6 mb-4">
+                        <div class="finding">
+                            <span class="num">01</span>
+                            <h4>Clark &amp; Greenleaf</h4>
+                            <p class="text-white-50 mb-0">This corner needs a wire basket, and serious attention to rat abatement.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="finding">
+                            <span class="num">02</span>
+                            <h4>The west side: Damen &amp; Ridge</h4>
+                            <p class="text-white-50 mb-0">
+                                The west side of the ward could use some basket placement. Most of Western Avenue is outside the ward,
+                                so Damen and Ridge are the two main areas, and Ridge is mostly occupied by S&amp;C Electric.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="finding">
+                            <span class="num">03</span>
+                            <h4>Ashland north of Pratt</h4>
+                            <p class="text-white-50 mb-0">Ashland Avenue, particularly north of Pratt, is densely built with churches, community organizations, and parks.
+							People walk along this street day and night and this is an area that needs wire baskets.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="finding">
+                            <span class="num">04</span>
+                            <h4>Glenwood &amp; Greenview</h4>
+                            <p class="text-white-50 mb-0">
+                                Both streets have busy pedestrian and commercial stretches that would benefit from more baskets. 
+								Glenwood especially, hosts the farmers market and outdoor seating every summer.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data & Methods-->
+        <section class="data-section bg-light" id="data">
+            <div class="container px-4 px-lg-5">
+                <h2 class="text-center mb-5">Data &amp; Methods</h2>
+                <div class="row gx-4 gx-lg-5">
+                    <div class="col-lg-4 mb-4">
+                        <h3>Data</h3>
+                        <ul class="text-black-50">
+                            <li><b>311 rodent baiting requests</b>, City of Chicago 311 Service Requests (downloaded October 19, 2026).</li>
+                            <li><b>Ward precincts</b>, City of Chicago Boundaries &ndash; Ward Precincts 2023&ndash;2024, the map the survey used.</li>
+                            <li><b>Wire basket survey</b>, original data collected by 49th Ward volunteers across every precinct, July&ndash;September 2025.</li>
+                            <li><b>311 &ldquo;Wire Basket Request&rdquo; calls</b>, used to cross-check the survey in the field.</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <h3>Methods</h3>
+                        <ul class="text-black-50">
+                            <li>Loaded the 311 CSV in QGIS and built points from its latitude and longitude columns (EPSG:4326).</li>
+                            <li>Geocoded the volunteers&rsquo; cross-street list with a Google Sheets script limited to Rogers Park.</li>
+                            <li>Checked every layer against the ward and precinct boundaries in QGIS.</li>
+                            <li>Exported to GeoJSON (WGS 84) and built the web map with Leaflet.</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 mb-4">
+                        <h3>Limits</h3>
+                        <ul class="text-black-50">
+                            <li><b>2026 is a partial year</b>, so it can&rsquo;t be compared with full years yet.</li>
+                            <li><b>311 counts reports, not rats.</b> Requests also reflect who calls.</li>
+                            <li><b>No set pickup route.</b> The ward office confirmed wire baskets have no designated collection route, so the map can&rsquo;t show when each basket is emptied.</li>
+                            <li><b>Next step:</b> measure distance from each request to the nearest basket, and hot spots by precinct and year.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About the project-->
+        <section class="contact-section bg-black">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5">
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="card py-4 h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-user text-primary mb-2"></i>
+                                <h4 class="text-uppercase m-0">Author</h4>
+                                <hr class="my-4 mx-auto" />
+                                <div class="small text-black-50">Theresa Markham<br />M.A. Candidate, Geography &amp; Environmental Studies, GIS</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="card py-4 h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-map-marked-alt text-primary mb-2"></i>
+                                <h4 class="text-uppercase m-0">Course</h4>
+                                <hr class="my-4 mx-auto" />
+                                <div class="small text-black-50">GES 487 Interactive Cartography<br />Final Project, Fall 2026</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3 mb-md-0">
+                        <div class="card py-4 h-100">
+                            <div class="card-body text-center">
+                                <i class="fas fa-hands-helping text-primary mb-2"></i>
+                                <h4 class="text-uppercase m-0">Sincere Gratitude to</h4>
+                                <hr class="my-4 mx-auto" />
+                                <div class="small text-black-50">The 49th Ward volunteers who surveyed every precinct.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="social d-flex justify-content-center">
+                    <a class="mx-2" href="#!" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer-->
+        <footer class="footer bg-black small text-center text-white-50">
+            <div class="container px-4 px-lg-5">
+                Map data &copy; OpenStreetMap contributors and the City of Chicago Data Portal.
+                Site design based on <a href="https://startbootstrap.com/theme/grayscale">Grayscale</a> by Start Bootstrap (MIT).
+            </div>
+        </footer>
+
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="js/scripts.js"></script>
+    </body>
+</html>

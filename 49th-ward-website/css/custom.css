@@ -1,0 +1,63 @@
+/* Project-specific changes on top of the Grayscale theme (css/styles.css).
+   Keep your own edits here so the theme file stays untouched. */
+
+/* Hero: the final map screenshot instead of the stock photo */
+.masthead {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.75) 75%, #000 100%),
+    url("../assets/img/map-2025.jpg");
+  background-position: center;
+  background-size: cover;
+}
+.masthead h1 {
+  font-size: 2.6rem;
+  line-height: 1.1;
+  letter-spacing: 0.4rem;
+  background: none;
+  -webkit-text-fill-color: #fff;
+  color: #fff;
+}
+@media (min-width: 992px) {
+  .masthead h1 { font-size: 5rem; letter-spacing: 0.6rem; }
+}
+
+/* About: stat row */
+.stat-number {
+  font-family: "Varela Round", sans-serif;
+  font-size: 3rem;
+  color: #fff;
+  display: block;
+}
+.stat p { font-size: 0.95rem; }
+
+/* Map section */
+.map-section {
+  padding: 6rem 0 5rem;
+  background: #f8f9fa;
+}
+.map-frame {
+  width: 100%;
+  height: 78vh;
+  min-height: 480px;
+  border: 0;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.15);
+}
+
+/* Findings cards */
+.findings-section { padding: 6rem 0; background: #000; }
+.finding {
+  background: #161616;
+  border-left: 4px solid #64a19d;
+  padding: 1.5rem;
+  height: 100%;
+}
+.finding h4 { color: #fff; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.15rem; }
+.finding .num { color: #64a19d; font-family: "Varela Round", sans-serif; font-size: 1.6rem; }
+
+/* Data & methods */
+.data-section { padding: 6rem 0; }
+.data-section h3 { font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.15rem; margin-bottom: 1rem; }
+.data-section li { margin-bottom: 0.6rem; }
+
+/* Screenshot captions in the Process section */
+.projects-section .img-fluid { border: 1px solid #ddd; }
