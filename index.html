@@ -42,7 +42,10 @@
 			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Tiles style by <a href="https://www.hotosm.org/" target="_blank">Humanitarian OpenStreetMap Team</a> hosted by <a href="https://openstreetmap.fr/" target="_blank">OpenStreetMap France</a>'
 		}).addTo(map);
 		
-	
+	 if (typeof precincts !== 'undefined') {
+            L.geoJson(precincts).addTo(map);
+        }
+
 		 const ratIcon = L.icon({
 					iconUrl: 'rat_icon.svg',
 					iconSize: [12, 7],
@@ -103,10 +106,20 @@
 					pointToLayer: (f, latlng) => L.marker(latlng, { icon: binIcon })
 						.bindPopup(f.properties.location)
 				}).addTo(map);
-	
-			L.geoJson(precincts, {
-						
-						}).addTo(map);	
+	 // Legend
+        const legend = L.control({ position: 'topright' });
+        legend.onAdd = () => {
+            const div = L.DomUtil.create('div', 'legend');
+            div.innerHTML =
+                '<h4>49th Ward</h4>' +
+                '<div><img src="assets/icons/wire_basket_icon.svg" alt=""> Wire basket (volunteer survey)</div>' +
+                '<div><img src="assets/icons/rat_icon.svg" alt=""> 311 rodent request</div>' +
+                '<div><span class="precinct-swatch"></span> Precinct (2023&ndash;2024)</div>';
+            return div;
+        };
+        legend.addTo(map);
+			
+			
 
 						
 				
