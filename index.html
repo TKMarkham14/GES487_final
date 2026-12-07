@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>wire bins</title>
+
+         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+           integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+           crossorigin=""/>
+
+         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+           crossorigin=""></script>
+		   
+	<script src="49wardprecincts.js"></script>
+	<script src="rats.js"></script>
+	<script src="wardbins.js"></script>
+	
+	<style type="text/css">
+	  html, body { margin: 0; padding: 0; height: 100%; }
+	  #map { min-height: 100%; }
+	.year-slider { background: white; padding: 8px 12px; border-radius: 4px; width: 320px; }
+	.year-slider input { width: 100%; margin: 0; }
+	.year-labels { display: flex; justify-content: space-between; font-size: 11px; }
+	.year-count { text-align: center; font-weight: bold; margin-top: 4px; }
+	</style>
+
+
+    </head>
+
+    <body>
+        <div id="map"></div>
+
+        <script type="text/javascript">
+
+          var map = L.map('map', {
+              center: [42.00651,-87.6736808],
+              zoom: 15
+          });
+		  
+		L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+			maxZoom: 19,
+			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, Tiles style by <a href="https://www.hotosm.org/" target="_blank">Humanitarian OpenStreetMap Team</a> hosted by <a href="https://openstreetmap.fr/" target="_blank">OpenStreetMap France</a>'
+		}).addTo(map);
+		
+	
+		 const ratIcon = L.icon({
+					iconUrl: 'rat_icon.svg',
+					iconSize: [12, 7],
+					iconAnchor: [6, 7]
+					});
+					
+		 const getYear = f => +String(f.properties.CREATED_DATE).match(/\d{4}/)[0];
+			const years = [...new Set(rats.features.map(getYear))].sort();
+
+			const ratLayer = L.geoJSON(null, {
+			  pointToLayer: (f, ll) => L.marker(ll, { icon: ratIcon, interactive: false })
+			}).addTo(map);
+
+			function showYear(y) {
+			  ratLayer.clearLayers();
+			  ratLayer.addData(rats.features.filter(f => getYear(f) === y));
+			  label.textContent = y + ' (' + ratLayer.getLayers().length + ' requests)';
+			}
+
+			const slider = L.control({ position: 'bottomleft' });
+			let label;
+			slider.onAdd = () => {
+			  const div = L.DomUtil.create('div', 'year-slider');
+			  const input = L.DomUtil.create('input', '', div);
+			  input.type = 'range';
+			  input.min = years[0];
+			  input.max = years[years.length - 1];
+			  input.step = 1;
+			  input.value = input.max;
+			  input.setAttribute('list', 'year-ticks');
+
+			  const ticks = L.DomUtil.create('datalist', '', div);
+			  ticks.id = 'year-ticks';
+			  const labels = L.DomUtil.create('div', 'year-labels', div);
+			  years.forEach(y => {
+				L.DomUtil.create('option', '', ticks).value = y;
+				L.DomUtil.create('span', '', labels).textContent = y;
+			  });
+
+			  label = L.DomUtil.create('div', 'year-count', div);
+			  input.oninput = () => showYear(+input.value);
+			  L.DomEvent.disableClickPropagation(div);
+			  return div;
+			};
+				slider.addTo(map);
+				
+				showYear(years[years.length - 1]);
+				
+				
+					const binIcon = L.icon({
+				  iconUrl: 'wire_basket_icon.svg',
+				  iconSize: [20, 25],
+				  iconAnchor: [10, 25],
+				  popupAnchor: [0, -23]
+				});
+
+				L.geoJson(data, {
+					pointToLayer: (f, latlng) => L.marker(latlng, { icon: binIcon })
+						.bindPopup(f.properties.location)
+				}).addTo(map);
+	
+			L.geoJson(precincts, {
+						
+						}).addTo(map);	
+
+						
+				
+				
+        </script>
+   </body>
+</html>
