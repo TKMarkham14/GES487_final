@@ -14,7 +14,8 @@
 	<script src="49wardprecincts.js"></script>
 	<script src="rats.js"></script>
 	<script src="wardbins.js"></script>
-	
+	 <script src="requests.js"></script>
+		
 	<style type="text/css">
 	   html, body { margin: 0; padding: 0; height: 100%; }
         #map { height: 100%; }
@@ -113,17 +114,30 @@
 				showYear(years[years.length - 1]);
 				
 				
-					const binIcon = L.icon({
+				const binIcon = L.icon({
 				  iconUrl: 'wire_basket_icon.svg',
 				  iconSize: [20, 25],
 				  iconAnchor: [10, 25],
 				  popupAnchor: [0, -23]
 				});
-
+				const requestIcon = L.icon({
+            	  iconUrl: 'bin_request_open.svg',
+           		  iconSize: [20, 25],
+           		  iconAnchor: [10, 25],
+           		  popupAnchor: [0, -23]
+       			 });
+			
 				L.geoJson(data, {
 					pointToLayer: (f, latlng) => L.marker(latlng, { icon: binIcon })
 						.bindPopup(f.properties.location)
 				}).addTo(map);
+
+			const requestLayer = L.geoJson(requests, {
+          		  pointToLayer: (f, latlng) => L.marker(latlng, { icon: requestIcon })
+          		      .bindPopup('311 wire basket request<br>' + f.properties.STREET_ADDRESS)
+       			 });
+		  L.control.layers(null, { 'Requested wire baskets (311)': requestLayer }, { collapsed: false }).addTo(map);
+			
 	 // Legend
         const legend = L.control({ position: 'topright' });
         legend.onAdd = () => {
@@ -132,13 +146,11 @@
                 '<h4>49th Ward</h4>' +
                 '<div><img src="wire_basket_icon.svg" alt=""> Wire basket (volunteer survey)</div>' +
                 '<div><img src="rat_icon.svg" alt=""> 311 rodent request</div>' +
-                '<div><span class="precinct-swatch"></span> Precinct (2023&ndash;2024)</div>';
+                '<div><span class="precinct-swatch"></span> Precinct (2023&ndash;2024)</div>'+
+				'<div><img src="bin_request_open.svg" alt=""> Requested wire basket (311)</div>';
             return div;
         };
         legend.addTo(map);
-			
-			
-
 						
 				
 				
