@@ -134,7 +134,7 @@
 
 			const requestLayer = L.geoJson(requests, {
           		  pointToLayer: (f, latlng) => L.marker(latlng, { icon: requestIcon })
-          		      .bindPopup('311 wire basket request<br>' + f.properties.STREET_ADDRESS)
+          		      .bindPopup('311 wire basket request<br>' + f.properties.location)
        			 });
 		  L.control.layers(null, { 'Requested wire baskets (311)': requestLayer }, { collapsed: false }).addTo(map);
 			
