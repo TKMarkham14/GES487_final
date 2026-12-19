@@ -129,7 +129,7 @@
 			
 				L.geoJson(data, {
 					pointToLayer: (f, latlng) => L.marker(latlng, { icon: binIcon })
-						.bindPopup(f.properties.street_address)
+						.bindPopup(f.properties.location)
 				}).addTo(map);
 
 			const requestLayer = L.geoJson(requests, {
