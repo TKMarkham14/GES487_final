@@ -67,6 +67,7 @@ var data = {
 {"type":"Feature","properties":{"bin_id":"63","location":"Morse L Stop & Glenwood","location_type":"intersection","orientation":"S","orientation_desc":"S side of street","geocode_address":"Morse L Stop & Glenwood, Chicago, IL","latitude":"42.007849","longitude":"-87.665843"},"geometry":null},
 {"type":"Feature","properties":{"bin_id":"64","location":"Morse L Stop & Glenwood","location_type":"intersection","orientation":"N","orientation_desc":"N side of street","geocode_address":"Morse L Stop & Glenwood, Chicago, IL","latitude":"42.007997","longitude":"-87.665843"},"geometry":null},
 {"type":"Feature","properties":{"bin_id":"65","location":"Morse & Wayne","location_type":"intersection","orientation":"SW","orientation_desc":"SW corner","geocode_address":"Morse & Wayne, Chicago, IL","latitude":"42.007854","longitude":"-87.66516"},"geometry":null},
-{"type":"Feature","properties":{"bin_id":"66","location":"Morse & Wayne","location_type":"intersection","orientation":"SE","orientation_desc":"SE corner","geocode_address":"Morse & Wayne, Chicago, IL","latitude":"42.007862","longitude":"-87.664937"},"geometry":null}
+{"type":"Feature","properties":{"bin_id":"66","location":"Morse & Wayne","location_type":"intersection","orientation":"SE","orientation_desc":"SE corner","geocode_address":"Morse & Wayne, Chicago, IL","latitude":"42.007862","longitude":"-87.664937"},"geometry":null},
+{"type":"Feature","properties":{"bin_id":"67","location":"Jarvis & Greenview","location_type":"intersection","orientation":"SW","orientation_desc":"SW corner","geocode_address":"Jarvis & Greenview, Chicago, IL","latitude":"42.016028","longitude":"-87.668235"},"geometry":null} 
 ]
 }
