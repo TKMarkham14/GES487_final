@@ -129,12 +129,12 @@
 			
 				L.geoJson(data, {
 					pointToLayer: (f, latlng) => L.marker(latlng, { icon: binIcon })
-						.bindPopup(f.properties.location)
+						.bindPopup(f.properties.street_address)
 				}).addTo(map);
 
 			const requestLayer = L.geoJson(requests, {
           		  pointToLayer: (f, latlng) => L.marker(latlng, { icon: requestIcon })
-          		      .bindPopup('311 wire basket request<br>' + f.properties.location)
+          		      .bindPopup('311 wire basket request<br>' + f.properties.street_address)
        			 });
 		  L.control.layers(null, { 'Requested wire baskets (311)': requestLayer }, { collapsed: false }).addTo(map);
 			
